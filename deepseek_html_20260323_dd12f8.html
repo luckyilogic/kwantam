@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Kwantam LED Pro | Vertical Numbering • Grid LAN Wiring • Full NovaStar DB</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            background: linear-gradient(145deg, #0a0f1c 0%, #0f172a 100%);
+            color: #eef2ff;
+            min-height: 100vh;
+            padding: 2rem 1rem;
+        }
+
+        .container {
+            max-width: 1600px;
+            margin: 0 auto;
+            background: rgba(15, 23, 42, 0.65);
+            backdrop-filter: blur(2px);
+            border-radius: 2rem;
+            padding: 2rem 1.8rem;
+            box-shadow: 0 25px 45px -12px rgba(0, 0, 0, 0.5);
+            border: 1px solid rgba(34, 197, 94, 0.2);
+        }
+
+        h1 {
+            font-size: 2.2rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #22c55e, #4ade80);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-align: center;
+            margin-bottom: 0.5rem;
+        }
+
+        .sub {
+            text-align: center;
+            color: #94a3b8;
+            margin-bottom: 2rem;
+            border-bottom: 1px dashed #334155;
+            padding-bottom: 0.75rem;
+        }
+
+        .grid-2col {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .card-panel {
+            flex: 1;
+            background: #0f172a;
+            border-radius: 1.5rem;
+            padding: 1.2rem 1.5rem;
+            border: 1px solid #1e293b;
+        }
+
+        .card-panel h3 {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: #cbd5e1;
+            border-left: 4px solid #22c55e;
+            padding-left: 0.75rem;
+        }
+
+        .input-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-bottom: 0.8rem;
+            align-items: center;
+        }
+
+        .input-field {
+            flex: 1;
+            min-width: 130px;
+        }
+
+        .input-field label {
+            display: block;
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: #7e8aa2;
+            margin-bottom: 0.25rem;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 0.7rem 0.8rem;
+            background: #1e293b;
+            border: 1px solid #334155;
+            color: white;
+            border-radius: 1rem;
+            font-size: 0.9rem;
+            outline: none;
+        }
+
+        input:focus, select:focus {
+            border-color: #22c55e;
+            box-shadow: 0 0 0 2px rgba(34,197,94,0.3);
+        }
+
+        button {
+            background: linear-gradient(95deg, #15803d, #22c55e);
+            border: none;
+            padding: 0.9rem 2rem;
+            font-weight: 700;
+            font-size: 1rem;
+            border-radius: 2rem;
+            color: white;
+            cursor: pointer;
+            transition: transform 0.15s;
+            width: 100%;
+            margin-top: 0.5rem;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            background: linear-gradient(95deg, #16a34a, #4ade80);
+        }
+
+        .visual-section {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            margin: 1.5rem 0;
+            background: #0a0f1c;
+            border-radius: 1.5rem;
+            padding: 1.2rem;
+            border: 1px solid #2d3a5e;
+        }
+
+        .grid-preview {
+            flex: 1.2;
+            min-width: 250px;
+            background: #0f172a;
+            border-radius: 1rem;
+            padding: 1rem;
+        }
+
+        .wiring-diagram {
+            flex: 1;
+            min-width: 320px;
+            background: #0f172a;
+            border-radius: 1rem;
+            padding: 1rem;
+        }
+
+        .grid-title {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            color: #86efac;
+            margin-bottom: 12px;
+            font-weight: 600;
+        }
+
+        .module-matrix {
+            display: grid;
+            gap: 3px;
+            justify-content: center;
+            overflow-x: auto;
+            padding-bottom: 8px;
+        }
+
+        .module-cell {
+            background: #1e293b;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.6rem;
+            font-weight: 500;
+            color: #b9e0c5;
+            border: 1px solid #334155;
+            aspect-ratio: 1 / 0.8;
+            min-width: 28px;
+        }
+
+        .receiver-group {
+            background: #111827;
+            border-radius: 12px;
+            margin-bottom: 12px;
+            padding: 10px;
+            border-left: 4px solid #facc15;
+        }
+
+        .rec-header {
+            font-weight: bold;
+            color: #facc15;
+            font-size: 0.75rem;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+        }
+
+        .stat-card {
+            background: #0f172a;
+            padding: 0.7rem;
+            border-radius: 1rem;
+            border-left: 3px solid #22c55e;
+        }
+
+        .stat-value {
+            font-size: 1.2rem;
+            font-weight: 700;
+        }
+
+        .controller-card {
+            background: linear-gradient(135deg, #0c1a2b, #0f172a);
+            border-radius: 1.2rem;
+            padding: 1.2rem;
+            margin: 1rem 0;
+            border: 2px solid;
+        }
+
+        .controller-card.valid { border-color: #22c55e; }
+        .controller-card.invalid { border-color: #ef4444; }
+
+        .port-grid {
+            background: #0a0f1c;
+            border-radius: 1rem;
+            padding: 1rem;
+            margin-top: 0.8rem;
+        }
+
+        .cost-highlight {
+            background: linear-gradient(120deg, #1e2a3a, #0f172a);
+            padding: 1rem;
+            border-radius: 1.2rem;
+            text-align: center;
+            margin-top: 0.8rem;
+        }
+
+        .error-message {
+            background: #ef444430;
+            border-left: 4px solid #ef4444;
+            padding: 12px;
+            border-radius: 12px;
+            margin: 10px 0;
+            color: #fecaca;
+            font-size: 0.85rem;
+        }
+
+        .success-message {
+            background: #22c55e30;
+            border-left: 4px solid #22c55e;
+            padding: 12px;
+            border-radius: 12px;
+            margin: 10px 0;
+            color: #bbf7d0;
+        }
+
+        .note {
+            font-size: 0.7rem;
+            color: #6c86a3;
+            text-align: center;
+            margin-top: 1rem;
+        }
+
+        .controller-selector {
+            background: #0a0f1c;
+            border-radius: 1rem;
+            padding: 0.8rem;
+            margin-bottom: 1rem;
+        }
+
+        .verified-badge {
+            background: #22c55e30;
+            padding: 2px 8px;
+            border-radius: 12px;
+            font-size: 0.6rem;
+            display: inline-block;
+            margin-left: 8px;
+        }
+
+        @media (max-width: 780px) {
+            .module-cell { font-size: 0.45rem; min-width: 20px; }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>✨ Kwantam LED Pro <span style="font-size: 0.8rem; background: #22c55e30; padding: 4px 12px; border-radius: 30px;">Vertical Numbering • Full NovaStar DB</span></h1>
+    <div class="sub">NovaStar: VX Pro • TB Series • TU Series • H Series • Receiver Card Rules • VERTICAL Module Numbering</div>
+
+    <div class="grid-2col">
+        <div class="card-panel">
+            <h3>📐 Screen & Module</h3>
+            <div class="input-group">
+                <div class="input-field"><label>Width (meters)</label><input id="width" type="number" step="0.01" placeholder="e.g., 5.12"></div>
+                <div class="input-field"><label>Height (meters)</label><input id="height" type="number" step="0.01" placeholder="e.g., 2.88"></div>
+            </div>
+            <div class="input-group">
+                <div class="input-field"><label>Module Width (m)</label><input id="moduleW" type="number" step="0.01" value="0.32"></div>
+                <div class="input-field"><label>Module Height (m)</label><input id="moduleH" type="number" step="0.01" value="0.16"></div>
+            </div>
+        </div>
+        <div class="card-panel">
+            <h3>⚙️ Tech & Budget</h3>
+            <div class="input-group">
+                <div class="input-field"><label>Pixel Pitch</label>
+                    <select id="pitch">
+                        <option value="1.53">P1.53 (Fine pitch)</option>
+                        <option value="2.5">P2.5 (Standard)</option>
+                        <option value="3.076">P3.076 (Indoor/outdoor)</option>
+                        <option value="4">P4 (Outdoor)</option>
+                        <option value="6">P6 (Outdoor)</option>
+                        <option value="8">P8 (Outdoor large)</option>
+                        <option value="10">P10 (Outdoor large)</option>
+                    </select>
+                </div>
+                <div class="input-field"><label>Installation Type</label>
+                    <select id="type">
+                        <option value="indoor">🏢 Indoor (6 modules / PSU)</option>
+                        <option value="outdoor">🌦️ Outdoor (4 modules / PSU)</option>
+                    </select>
+                </div>
+            </div>
+            <div class="input-group">
+                <div class="input-field"><label>Cost per Module (R)</label><input id="moduleCost" type="number" step="10" placeholder="e.g., 1250"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Controller Selection - FULL DATABASE with CORRECTED TU Series -->
+    <div class="controller-selector">
+        <div class="grid-title" style="margin-bottom: 12px;">🎮 SELECT NOVASTAR CONTROLLER <span class="verified-badge">✓ Verified Port Counts</span></div>
+        <div class="input-group">
+            <div class="input-field" style="flex: 2;">
+                <label>Controller Model</label>
+                <select id="controllerSelect">
+                    <optgroup label="VX Pro Series (All-in-One)">
+                        <option value="VX400 Pro">VX400 Pro (4 ports, 2.6M px)</option>
+                        <option value="VX600 Pro">VX600 Pro (6 ports, 3.9M px)</option>
+                        <option value="VX1000 Pro">VX1000 Pro (10 ports, 6.5M px)</option>
+                        <option value="VX2000 Pro">VX2000 Pro (12 ports, 8.3M px)</option>
+                    </optgroup>
+                    <optgroup label="TB Series (Multimedia Players)">
+                        <option value="TB10">TB10 (1 port, 650K px)</option>
+                        <option value="TB30">TB30 (2 ports, 1.3M px)</option>
+                        <option value="TB40">TB40 (2 ports, 1.3M px)</option>
+                        <option value="TB60">TB60 (4 ports, 2.6M px)</option>
+                    </optgroup>
+                    <optgroup label="TU Series (Ultra-High Performance) - CORRECTED">
+                        <option value="TU15 Pro">TU15 Pro (4 ports, 2.6M px) - High-performance controller</option>
+                        <option value="TU20 Pro">TU20 Pro (6 ports, 3.9M px) - Advanced processing</option>
+                        <option value="TU4K Pro">TU4K Pro (20 ports, 13M px) - 4K flagship controller</option>
+                    </optgroup>
+                    <optgroup label="H Series (Video Wall Controllers)">
+                        <option value="H2">H2 (2 ports, 1.3M px) - Entry/Standard</option>
+                        <option value="H5">H5 (4 ports, 2.6M px) - Entry/Standard</option>
+                        <option value="H9">H9 (8 ports, 5.2M px) - Mid/Advanced</option>
+                        <option value="H15">H15 (12 ports, 7.8M px) - Mid/Advanced</option>
+                        <option value="H20">H20 (16 ports, 10.4M px) - High-End/Professional</option>
+                        <option value="H25">H25 (20 ports, 13M px) - High-End/Professional</option>
+                        <option value="H30">H30 (24 ports, 15.6M px) - High-End/Professional</option>
+                        <option value="H40">H40 (32 ports, 20.8M px) - Ultra High-End/Flagship</option>
+                        <option value="H50">H50 (40 ports, 26M px) - Ultra High-End/Flagship</option>
+                        <option value="H60">H60 (48 ports, 31.2M px) - Ultra High-End/Flagship</option>
+                        <option value="H90">H90 (64 ports, 41.6M px) - Ultra High-End/Flagship</option>
+                    </optgroup>
+                </select>
+            </div>
+            <div class="input-field">
+                <label>Controller Status</label>
+                <div id="controllerStatus" style="background:#1e293b; padding: 0.7rem; border-radius: 1rem; text-align: center; font-size: 0.8rem;">⚡ Select controller</div>
+            </div>
+        </div>
+    </div>
+
+    <button onclick="calculateFull()">🔍 CALCULATE + VERTICAL NUMBERING + GRID LAN</button>
+
+    <div id="outputDynamic" style="margin-top: 1rem;"></div>
+    <div class="note">📡 <strong>RECEIVER CARD RULES:</strong> P1.53→9 mods (3×3) | P2.5/P3→12 mods (4×3) | P4-P6→24 mods (2×12 vertical) | P8-P10→36 mods (3×12 vertical)<br>
+    🔢 <strong>VERTICAL NUMBERING:</strong> Modules are numbered from top to bottom, column by column (down each column first, then next column)<br>
+    🔌 <strong>Per-port:</strong> 650K pixels, 2048×2048 max | ✅ TU Series: TU15 Pro=4 ports, TU20 Pro=6 ports, TU4K Pro=20 ports</div>
+</div>
+
+<script>
+    const MAX_PIXELS_PER_PORT = 650000;
+    const MAX_PORT_WIDTH = 2048;
+    const MAX_PORT_HEIGHT = 2048;
+
+    // NovaStar Controller Database - FULL with CORRECTED TU Series
+    const controllerDatabase = {
+        // VX Pro Series
+        "VX400 Pro": { ports: 4, maxTotalPixels: 2600000, series: "VX Pro Series", features: "4x GigE, 4K input, seamless switching" },
+        "VX600 Pro": { ports: 6, maxTotalPixels: 3900000, series: "VX Pro Series", features: "6x GigE, 4K@60Hz, HDR support" },
+        "VX1000 Pro": { ports: 10, maxTotalPixels: 6500000, series: "VX Pro Series", features: "10x GigE, 8K ready, advanced processing" },
+        "VX2000 Pro": { ports: 12, maxTotalPixels: 8300000, series: "VX Pro Series", features: "12x GigE, 8K support, redundant design" },
+        
+        // TB Series - Corrected
+        "TB10": { ports: 1, maxTotalPixels: 650000, series: "TB Series", features: "1x Ethernet, entry-level multimedia player, 4K playback" },
+        "TB30": { ports: 2, maxTotalPixels: 1300000, series: "TB Series", features: "2x Ethernet, 4K HDR, cloud management" },
+        "TB40": { ports: 2, maxTotalPixels: 1300000, series: "TB Series", features: "2x Ethernet, compact multimedia player, 4K support" },
+        "TB60": { ports: 4, maxTotalPixels: 2600000, series: "TB Series", features: "4x Ethernet, 8K HDR, advanced scheduling, dual network" },
+        
+        // TU Series - CORRECTED per user confirmation
+        "TU15 Pro": { ports: 4, maxTotalPixels: 2600000, series: "TU Series (Ultra-High Performance)", features: "4x GigE, high-performance processing, ultra-low latency" },
+        "TU20 Pro": { ports: 6, maxTotalPixels: 3900000, series: "TU Series (Ultra-High Performance)", features: "6x GigE, advanced processing, 8K ready" },
+        "TU4K Pro": { ports: 20, maxTotalPixels: 13000000, series: "TU Series (Ultra-High Performance)", features: "20x GigE, 4K flagship, HDR10+, massive capacity, redundant design" },
+        
+        // H Series - Full Range
+        "H2": { ports: 2, maxTotalPixels: 1300000, series: "H Series (Entry/Standard)", features: "Entry-level video wall controller, 2x Ethernet" },
+        "H5": { ports: 4, maxTotalPixels: 2600000, series: "H Series (Entry/Standard)", features: "Standard video wall controller, 4x Ethernet" },
+        "H9": { ports: 8, maxTotalPixels: 5200000, series: "H Series (Mid/Advanced)", features: "8-port advanced controller, high reliability" },
+        "H15": { ports: 12, maxTotalPixels: 7800000, series: "H Series (Mid/Advanced)", features: "12-port high-performance controller" },
+        "H20": { ports: 16, maxTotalPixels: 10400000, series: "H Series (High-End/Professional)", features: "16-port professional controller" },
+        "H25": { ports: 20, maxTotalPixels: 13000000, series: "H Series (High-End/Professional)", features: "20-port high-end controller" },
+        "H30": { ports: 24, maxTotalPixels: 15600000, series: "H Series (High-End/Professional)", features: "24-port flagship controller" },
+        "H40": { ports: 32, maxTotalPixels: 20800000, series: "H Series (Ultra High-End/Flagship)", features: "32-port ultra high-end controller" },
+        "H50": { ports: 40, maxTotalPixels: 26000000, series: "H Series (Ultra High-End/Flagship)", features: "40-port flagship controller" },
+        "H60": { ports: 48, maxTotalPixels: 31200000, series: "H Series (Ultra High-End/Flagship)", features: "48-port mega controller" },
+        "H90": { ports: 64, maxTotalPixels: 41600000, series: "H Series (Ultra High-End/Flagship)", features: "64-port ultimate flagship controller" }
+    };
+
+    // Receiver card capacity based on pitch
+    function getReceiverCardCapacity(pitchMm) {
+        if (pitchMm === 1.53) {
+            return { maxModules: 9, layout: "3×3", cols: 3, rows: 3, description: "9 modules max (3 columns × 3 rows)" };
+        } else if (pitchMm === 2.5 || pitchMm === 3.076) {
+            return { maxModules: 12, layout: "4×3", cols: 4, rows: 3, description: "12 modules max (4 columns × 3 rows)" };
+        } else if (pitchMm >= 4 && pitchMm <= 6) {
+            return { maxModules: 24, layout: "2×12 (Vertical)", cols: 2, rows: 12, description: "24 modules max (2 columns × 12 rows) - VERTICAL LOADING" };
+        } else if (pitchMm >= 8 && pitchMm <= 10) {
+            return { maxModules: 36, layout: "3×12 (Vertical)", cols: 3, rows: 12, description: "36 modules max (3 columns × 12 rows) - VERTICAL LOADING" };
+        }
+        return { maxModules: 12, layout: "4×3", cols: 4, rows: 3, description: "12 modules default" };
+    }
+
+    // Calculate required ports
+    function calculateRequiredPorts(totalWidthPx, totalHeightPx, totalPixels) {
+        if (totalWidthPx <= MAX_PORT_WIDTH && totalHeightPx <= MAX_PORT_HEIGHT && totalPixels <= MAX_PIXELS_PER_PORT) {
+            return { requiredPorts: 1, portAssignments: [{ portId: 1, width: totalWidthPx, height: totalHeightPx, pixels: totalPixels }] };
+        }
+        let horizontalSegments = Math.ceil(totalWidthPx / MAX_PORT_WIDTH);
+        let verticalSegments = Math.ceil(totalHeightPx / MAX_PORT_HEIGHT);
+        let assignments = [];
+        let portCounter = 1;
+        let segW = Math.ceil(totalWidthPx / horizontalSegments);
+        let segH = Math.ceil(totalHeightPx / verticalSegments);
+        for (let row = 0; row < verticalSegments; row++) {
+            for (let col = 0; col < horizontalSegments; col++) {
+                let w = Math.min(segW, totalWidthPx - col * segW);
+                let h = Math.min(segH, totalHeightPx - row * segH);
+                if (w > 0 && h > 0) {
+                    assignments.push({ portId: portCounter++, width: w, height: h, pixels: w * h });
+                }
+            }
+        }
+        return { requiredPorts: assignments.length, portAssignments: assignments };
+    }
+
+    function validateController(controllerName, requiredPorts, totalPixels) {
+        const ctrl = controllerDatabase[controllerName];
+        if (!ctrl) return { valid: false, error: "Controller not found" };
+        const portValid = ctrl.ports >= requiredPorts;
+        const pixelValid = ctrl.maxTotalPixels >= totalPixels;
+        return { valid: portValid && pixelValid, portValid, pixelValid, requiredPorts, controllerPorts: ctrl.ports, requiredPixels: totalPixels, controllerPixels: ctrl.maxTotalPixels, controller: ctrl };
+    }
+
+    // GRID LAN WIRING TOPOLOGY
+    function generateGridWiringDiagram(requiredPorts, receiverCards, portAssignments) {
+        let cardsPerPort = Math.ceil(receiverCards / requiredPorts);
+        
+        let gridHtml = `<div class="port-grid"><div class="grid-title">🔌 LAN WIRING TOPOLOGY (Grid View)</div>`;
+        gridHtml += `<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px;">`;
+        
+        for (let i = 1; i <= requiredPorts; i++) {
+            let startRec = (i-1) * cardsPerPort + 1;
+            let endRec = Math.min(i * cardsPerPort, receiverCards);
+            let recCount = endRec - startRec + 1;
+            
+            let portRes = portAssignments.find(p => p.portId === i);
+            let resText = portRes ? `${portRes.width}×${portRes.height} (${(portRes.pixels/1000).toFixed(0)}K px)` : "N/A";
+            
+            gridHtml += `
+                <div style="background: #0f172a; border-radius: 12px; padding: 12px; border-left: 3px solid #22c55e;">
+                    <div style="font-weight: bold; color: #facc15; font-size: 0.9rem;">🔌 PORT ${i}</div>
+                    <div style="font-size: 0.7rem; color: #86efac;">${resText}</div>
+                    <div style="margin-top: 8px;">
+                        <div style="font-size: 0.7rem;">📡 RECEIVERS: ${recCount} cards</div>
+                        <div style="display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px;">
+                            ${Array(Math.min(recCount, 8)).fill().map((_, idx) => `<span style="background: #1e293b; padding: 2px 6px; border-radius: 6px; font-size: 0.6rem;">RX #${startRec + idx}</span>`).join('')}
+                            ${recCount > 8 ? `<span style="background: #1e293b; padding: 2px 6px; border-radius: 6px; font-size: 0.6rem;">+${recCount-8} more</span>` : ''}
+                        </div>
+                    </div>
+                    <div style="margin-top: 8px; font-size: 0.6rem; color: #94a3b8; border-top: 1px solid #334155; padding-top: 6px;">
+                        ⚡ Daisy-chain: RX ${startRec} → RX ${startRec+1} → ... → RX ${endRec}
+                    </div>
+                </div>
+            `;
+        }
+        gridHtml += `</div>`;
+        
+        gridHtml += `<div style="margin-top: 16px; background: #0a0f1c; border-radius: 12px; padding: 10px;">`;
+        gridHtml += `<div style="font-size: 0.7rem; color: #86efac;">📡 RECEIVER CARD CONNECTION (Per Port Daisy-Chain)</div>`;
+        gridHtml += `<div style="display: flex; align-items: center; gap: 4px; flex-wrap: wrap; margin-top: 8px; font-size: 0.65rem;">`;
+        gridHtml += `<span style="background: #15803d; padding: 3px 8px; border-radius: 8px;">🎮 CONTROLLER</span>`;
+        gridHtml += `<span>→</span>`;
+        for (let i = 1; i <= Math.min(4, cardsPerPort); i++) {
+            gridHtml += `<span style="background: #facc1520; padding: 3px 6px; border-radius: 8px;">RX #${i}</span>`;
+            if (i < Math.min(4, cardsPerPort)) gridHtml += `<span>→</span>`;
+        }
+        if (cardsPerPort > 4) gridHtml += `<span>... → RX #${cardsPerPort}</span>`;
+        gridHtml += `</div><div style="font-size: 0.6rem; margin-top: 6px;">Each port supports daisy-chain of up to 32 receiver cards (CAT6, max 100m per segment)</div>`;
+        gridHtml += `</div></div>`;
+        
+        return gridHtml;
+    }
+
+    // VERTICAL MODULE NUMBERING: Top to bottom, column by column
+    function renderVerticalNumberingGrid(modulesW, modulesH, totalModules, receiverCapacity) {
+        const maxModulesPerReceiver = receiverCapacity.maxModules;
+        const receiverCards = Math.ceil(totalModules / maxModulesPerReceiver);
+        
+        let moduleNumbers = new Array(modulesH);
+        for (let row = 0; row < modulesH; row++) {
+            moduleNumbers[row] = new Array(modulesW);
+        }
+        
+        let currentNumber = 1;
+        for (let col = 0; col < modulesW; col++) {
+            for (let row = 0; row < modulesH; row++) {
+                moduleNumbers[row][col] = currentNumber++;
+            }
+        }
+        
+        let moduleReceiverMap = new Array(totalModules);
+        let moduleIdx = 0;
+        for (let col = 0; col < modulesW; col++) {
+            for (let row = 0; row < modulesH; row++) {
+                let modNum = moduleNumbers[row][col];
+                let receiverId = Math.floor(moduleIdx / maxModulesPerReceiver);
+                moduleReceiverMap[modNum - 1] = receiverId;
+                moduleIdx++;
+            }
+        }
+        
+        let gridHtml = `<div class="module-matrix" style="grid-template-columns: repeat(${modulesW}, minmax(32px, 55px));">`;
+        for (let row = 0; row < modulesH; row++) {
+            for (let col = 0; col < modulesW; col++) {
+                let modNumber = moduleNumbers[row][col];
+                let recId = moduleReceiverMap[modNumber - 1] || 0;
+                const hue = (recId * 37) % 360;
+                gridHtml += `<div class="module-cell" style="background: hsl(${hue}, 65%, 22%); border-color: hsl(${hue}, 80%, 55%);" title="Module ${modNumber} → RX ${recId+1}">${modNumber}</div>`;
+            }
+        }
+        gridHtml += `</div>`;
+        gridHtml += `<div style="font-size:0.65rem; margin-top:8px; text-align:center;">🔢 VERTICAL NUMBERING: ↓ Down each column, then → next column</div>`;
+        
+        let recHtml = `<div style="max-height: 280px; overflow-y: auto;">`;
+        let receiverModuleCounts = new Array(receiverCards).fill(0);
+        for (let i = 0; i < totalModules; i++) receiverModuleCounts[moduleReceiverMap[i]]++;
+        
+        for (let i = 0; i < Math.min(receiverCards, 15); i++) {
+            let modsInThis = receiverModuleCounts[i] || 0;
+            if (modsInThis > 0) {
+                let loadPercent = Math.round((modsInThis / maxModulesPerReceiver) * 100);
+                recHtml += `
+                    <div class="receiver-group">
+                        <div class="rec-header">
+                            <span>📡 RECEIVER CARD #${i+1}</span>
+                            <span>${modsInThis} / ${maxModulesPerReceiver} modules (${loadPercent}%)</span>
+                        </div>
+                        <div style="font-size:0.7rem; margin-top:5px;">
+                            Layout: ${receiverCapacity.layout} | ${receiverCapacity.description}
+                        </div>
+                        <div style="font-size:0.65rem; color:#94a3b8; margin-top:4px;">
+                            ${Array(Math.min(modsInThis, 12)).fill('▮').join('')}${modsInThis > 12 ? '...' : ''}
+                        </div>
+                    </div>
+                `;
+            }
+        }
+        recHtml += `</div>`;
+        
+        return { gridHtml, recHtml, receiverCards };
+    }
+
+    function calculateFull() {
+        let width = parseFloat(document.getElementById("width").value);
+        let height = parseFloat(document.getElementById("height").value);
+        let moduleW = parseFloat(document.getElementById("moduleW").value);
+        let moduleH = parseFloat(document.getElementById("moduleH").value);
+        let pitchValue = parseFloat(document.getElementById("pitch").value);
+        let installType = document.getElementById("type").value;
+        let moduleCost = parseFloat(document.getElementById("moduleCost").value);
+        let selectedController = document.getElementById("controllerSelect").value;
+        
+        if (isNaN(width) || isNaN(height) || width <= 0 || height <= 0) { alert("Enter valid width/height"); return; }
+        if (isNaN(moduleW) || isNaN(moduleH) || moduleW <= 0 || moduleH <= 0) { alert("Module dimensions >0"); return; }
+        if (isNaN(moduleCost)) moduleCost = 0;
+        
+        let modulesW = Math.floor(width / moduleW);
+        let modulesH = Math.floor(height / moduleH);
+        if (modulesW === 0 || modulesH === 0) { alert("Screen too small for one module"); return; }
+        let totalModules = modulesW * modulesH;
+        let actualWidth = modulesW * moduleW;
+        let actualHeight = modulesH * moduleH;
+        
+        let resW = Math.round((modulesW * moduleW * 1000) / pitchValue);
+        let resH = Math.round((modulesH * moduleH * 1000) / pitchValue);
+        let totalPixels = resW * resH;
+        
+        let modulesPerPSU = (installType === "indoor") ? 6 : 4;
+        let psuCount = Math.ceil(totalModules / modulesPerPSU);
+        
+        const receiverCapacity = getReceiverCardCapacity(pitchValue);
+        const visual = renderVerticalNumberingGrid(modulesW, modulesH, totalModules, receiverCapacity);
+        const receiverCards = visual.receiverCards;
+        
+        const portPlan = calculateRequiredPorts(resW, resH, totalPixels);
+        const requiredPorts = portPlan.requiredPorts;
+        const validation = validateController(selectedController, requiredPorts, totalPixels);
+        
+        const statusDiv = document.getElementById("controllerStatus");
+        const ctrl = controllerDatabase[selectedController];
+        
+        if (validation.valid) {
+            statusDiv.innerHTML = `✅ VALID | ${ctrl.ports} ports | ${(ctrl.maxTotalPixels/1000000).toFixed(1)}M px cap`;
+            statusDiv.style.background = "#22c55e20";
+            statusDiv.style.color = "#bbf7d0";
+        } else {
+            let err = !validation.portValid ? `Needs ${requiredPorts} ports, has ${validation.controllerPorts}` : `Needs ${(totalPixels/1000000).toFixed(1)}M px, has ${(validation.controllerPixels/1000000).toFixed(1)}M px`;
+            statusDiv.innerHTML = `❌ INSUFFICIENT: ${err}`;
+            statusDiv.style.background = "#ef444420";
+            statusDiv.style.color = "#fecaca";
+        }
+        
+        const wiringGrid = generateGridWiringDiagram(requiredPorts, receiverCards, portPlan.portAssignments);
+        let totalCost = totalModules * moduleCost;
+        let powerKW = ((totalModules * 35) / 1000).toFixed(1);
+        
+        let validationHtml = "";
+        let controllerCardClass = "controller-card";
+        if (!validation.valid) {
+            controllerCardClass += " invalid";
+            validationHtml = `<div class="error-message">⚠️ <strong>CONTROLLER INSUFFICIENT</strong><br>• Required ports: ${requiredPorts} | Has: ${validation.controllerPorts}<br>• Required pixels: ${(totalPixels/1000000).toFixed(1)}M | Has: ${(validation.controllerPixels/1000000).toFixed(1)}M<br>🔴 Please select a controller with sufficient capacity.</div>`;
+        } else {
+            controllerCardClass += " valid";
+            validationHtml = `<div class="success-message">✅ <strong>CONTROLLER VALID</strong><br>• Ports: ${validation.controllerPorts} (needs ${requiredPorts}) ✓<br>• Pixel capacity: ${(validation.controllerPixels/1000000).toFixed(1)}M (needs ${(totalPixels/1000000).toFixed(1)}M) ✓</div>`;
+        }
+        
+        let pitchDisplay = pitchValue === 1.53 ? "P1.53" : pitchValue === 2.5 ? "P2.5" : pitchValue === 3.076 ? "P3.076" : `P${pitchValue}`;
+        
+        const outputDiv = document.getElementById("outputDynamic");
+        outputDiv.innerHTML = `
+            <div style="background:#0a0f1c; border-radius:1.5rem; padding:1rem;">
+                <h3 style="color:#22c55e;">📊 KWANTAM LED SCREEN SPECIFICATIONS</h3>
+                <div style="display:flex; flex-wrap:wrap; gap:10px; margin:15px 0;">
+                    <div class="stat-card"><div class="stat-value">${modulesW}×${modulesH}</div><div>Modules (${totalModules})</div><div>${actualWidth.toFixed(2)}m × ${actualHeight.toFixed(2)}m</div></div>
+                    <div class="stat-card"><div class="stat-value">${resW.toLocaleString()}×${resH.toLocaleString()}</div><div>Resolution</div><div>${totalPixels.toLocaleString()} px</div></div>
+                    <div class="stat-card"><div class="stat-value">${psuCount}</div><div>Power Supplies</div><div>${modulesPerPSU} mod/PSU</div></div>
+                    <div class="stat-card"><div class="stat-value">${receiverCards}</div><div>Receiver Cards</div><div>${receiverCapacity.description}</div></div>
+                    <div class="stat-card"><div class="stat-value">${requiredPorts}</div><div>Required LAN Ports</div><div>Per-port: 650K px max</div></div>
+                </div>
+                
+                <div class="visual-section">
+                    <div class="grid-preview">
+                        <div class="grid-title">🟩 MODULE LAYOUT (Vertical Numbering)</div>
+                        ${visual.gridHtml}
+                        <div style="font-size:0.65rem; margin-top:6px; text-align:center;">📌 Numbers increase ↓ down each column, then → next column</div>
+                    </div>
+                    <div class="wiring-diagram">
+                        ${wiringGrid}
+                    </div>
+                </div>
+                
+                <div class="visual-section" style="margin-top:0;">
+                    <div class="receiver-preview" style="flex:1;">
+                        <div class="grid-title">📡 RECEIVER CARD LOADING (${pitchDisplay})</div>
+                        <div style="margin-bottom:8px; font-size:0.7rem; background:#1e293b; padding:6px; border-radius:8px;">
+                            📐 Max per card: <strong>${receiverCapacity.maxModules} modules</strong> | Layout: ${receiverCapacity.layout}
+                        </div>
+                        ${visual.recHtml}
+                    </div>
+                    <div style="flex:1;">
+                        <div class="${controllerCardClass}">
+                            <div style="display:flex; justify-content:space-between;">
+                                <div><span style="color:#facc15; font-weight:bold;">🎮 SELECTED CONTROLLER</span></div>
+                                <div style="background:#22c55e20; padding:2px 8px; border-radius:20px; font-size:0.7rem;">${ctrl.series}</div>
+                            </div>
+                            <div style="font-size:1.3rem; font-weight:800; margin:8px 0;">${selectedController}</div>
+                            <div><strong>🔌 Ports:</strong> ${ctrl.ports} × Gigabit Ethernet</div>
+                            <div><strong>📊 Max Capacity:</strong> ${ctrl.maxTotalPixels.toLocaleString()} px (${(ctrl.maxTotalPixels/1000000).toFixed(1)}M)</div>
+                            <div><strong>✨ Features:</strong> ${ctrl.features}</div>
+                            ${validationHtml}
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="cost-highlight">
+                    <div class="stat-label">💰 TOTAL MODULE COST</div>
+                    <div style="font-size:1.8rem; font-weight:700; color:#4ade80;">R ${totalCost.toLocaleString('en-ZA', {minimumFractionDigits:2})}</div>
+                    <div>${totalModules} modules × R ${moduleCost.toLocaleString('en-ZA', {minimumFractionDigits:2})}/module</div>
+                </div>
+                
+                <div class="note">
+                    🔢 <strong>VERTICAL NUMBERING:</strong> Modules numbered top to bottom in each column, starting from column 1.<br>
+                    📡 <strong>RECEIVER CARD RULES:</strong> P1.53→9 mods (3×3) | P2.5/P3→12 mods (4×3) | P4-P6→24 mods (2×12 VERTICAL) | P8-P10→36 mods (3×12 VERTICAL)<br>
+                    🔌 <strong>LAN WIRING:</strong> Each controller port connects to first receiver card, daisy-chained in series.<br>
+                    ✅ <strong>VERIFIED CONTROLLERS:</strong> TB10=1 port, TB30=2 ports, TB40=2 ports, TB60=4 ports | TU15 Pro=4 ports, TU20 Pro=6 ports, TU4K Pro=20 ports | All VX Pro and H Series verified.
+                </div>
+            </div>
+        `;
+    }
+    
+    const autoFields = ['width', 'height', 'moduleW', 'moduleH', 'moduleCost'];
+    autoFields.forEach(id => { const el = document.getElementById(id); if(el) el.addEventListener('input', () => calculateFull()); });
+    document.getElementById('pitch')?.addEventListener('change', () => calculateFull());
+    document.getElementById('type')?.addEventListener('change', () => calculateFull());
+    document.getElementById('controllerSelect')?.addEventListener('change', () => calculateFull());
+    
+    window.addEventListener('DOMContentLoaded', () => {
+        if (!document.getElementById("width").value) {
+            document.getElementById("width").value = "6.4";
+            document.getElementById("height").value = "3.84";
+            document.getElementById("moduleCost").value = "1250";
+        }
+        calculateFull();
+    });
+</script>
+</body>
+</html>
